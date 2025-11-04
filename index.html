@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <title>Interactive Playground</title>
+    <meta name="description" content="A visually interactive playground with particles, tilt cards, and live controls." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="theme-auto">
+    <noscript>
+      <div class="no-js">This site is highly interactive and requires JavaScript.</div>
+    </noscript>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="logo">?</span>
+          <span class="title">Interactive Playground</span>
+        </div>
+        <nav class="nav">
+          <button id="themeToggle" class="button ghost" aria-label="Toggle theme">Toggle Theme</button>
+          <a class="button" href="#showcase">Showcase</a>
+          <a class="button ghost" href="https://vercel.com" target="_blank" rel="noreferrer">Deploy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <canvas id="scene" aria-label="Interactive particle scene"></canvas>
+        <div class="hero-overlay">
+          <h1>Make it move</h1>
+          <p>Play with particles, colors, motion, and tilt effects.</p>
+          <div class="controls" role="group" aria-label="Scene controls">
+            <div class="control">
+              <label for="count">Particles</label>
+              <input id="count" type="range" min="40" max="500" value="160" />
+              <output id="countOut">160</output>
+            </div>
+            <div class="control">
+              <label for="speed">Speed</label>
+              <input id="speed" type="range" min="0" max="100" value="35" />
+              <output id="speedOut">0.35</output>
+            </div>
+            <div class="control">
+              <label for="radius">Link radius</label>
+              <input id="radius" type="range" min="40" max="240" value="120" />
+              <output id="radiusOut">120</output>
+            </div>
+            <div class="control">
+              <label for="palette">Palette</label>
+              <select id="palette">
+                <option value="sunset" selected>Sunset</option>
+                <option value="ocean">Ocean</option>
+                <option value="aurora">Aurora</option>
+                <option value="mono">Monochrome</option>
+              </select>
+            </div>
+            <div class="control buttons">
+              <button id="randomize" class="button">Randomize</button>
+              <button id="pause" class="button ghost" aria-pressed="false">Pause</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcase" class="showcase container">
+        <h2>Interactive cards</h2>
+        <p class="muted">Hover to tilt. Click to focus. Drag pointer across the surface for parallax and glare.</p>
+        <div class="grid">
+          <article class="card tilt">
+            <div class="card-body">
+              <div class="icon">?</div>
+              <h3>Shiny</h3>
+              <p>Dynamic glare follows your cursor for a premium feel.</p>
+              <button class="button small">Try</button>
+            </div>
+          </article>
+          <article class="card tilt">
+            <div class="card-body">
+              <div class="icon">??</div>
+              <h3>Fluid</h3>
+              <p>Motion springs toward your pointer with smooth easing.</p>
+              <button class="button small">Try</button>
+            </div>
+          </article>
+          <article class="card tilt">
+            <div class="card-body">
+              <div class="icon">??</div>
+              <h3>Chromatic</h3>
+              <p>Blended gradients adapt to your chosen palette.</p>
+              <button class="button small">Try</button>
+            </div>
+          </article>
+          <article class="card tilt">
+            <div class="card-body">
+              <div class="icon">?</div>
+              <h3>Responsive</h3>
+              <p>Optimized for performance on any device size.</p>
+              <button class="button small">Try</button>
+            </div>
+          </article>
+          <article class="card tilt">
+            <div class="card-body">
+              <div class="icon">??</div>
+              <h3>Guided</h3>
+              <p>Accessible controls and keyboard navigation included.</p>
+              <button class="button small">Try</button>
+            </div>
+          </article>
+          <article class="card tilt">
+            <div class="card-body">
+              <div class="icon">???</div>
+              <h3>Minimal</h3>
+              <p>No frameworks, just HTML/CSS/JS. Deploy anywhere.</p>
+              <button class="button small">Try</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Built with care ? <span id="year"></span></span>
+        <div class="links">
+          <a href="#" class="muted">Privacy</a>
+          <a href="#" class="muted">Terms</a>
+          <a href="#" class="muted">About</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js" type="module"></script>
+  </body>
+</html>
